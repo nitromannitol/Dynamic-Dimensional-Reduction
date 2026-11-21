@@ -44,8 +44,8 @@ every checker.
 ## Conventions for Lean files
 
 - No `sorry`, `admit`, `native_decide` or new `axiom` in the library. Avoid
-  `set_option maxHeartbeats`; the two existing uses are in `DimRed/Support/RegSteps.lean` and
-  `DimRed/Support/BaseInduction.lean`.
+  `set_option maxHeartbeats`; the library has no such option, and every proof elaborates within
+  the default limit.
 - **Frozen statements.**  The text between `-- FROZEN-STATEMENT-BEGIN` and
   `-- FROZEN-STATEMENT-END` in `DimRed/Frozen/` is pinned by the SHA-256 recorded in
   `ledger/manifest.yaml`.  A change there is reported by the `check_manifest` check and must
