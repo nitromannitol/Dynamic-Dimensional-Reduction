@@ -19,9 +19,6 @@ by `toSimplexPoint` without changing the odometer (`DimRed.Support.SimplexFold`)
 -/
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
--- the induction over the earlier instances unfolds the whole regularity tuple
--- at each step, which needs the extra budget
-set_option maxHeartbeats 800000
 
 namespace DimRed
 
