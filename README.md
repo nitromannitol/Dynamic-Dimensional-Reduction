@@ -207,8 +207,8 @@ counts are generated from `ledger/manifest.yaml` by
 
 ## Size
 
-The library contains 112 Lean files with 21,312 physical lines (`DimRed.lean` and `DimRed/`), of
-which 17,871 lines remain once comments and blank lines are removed, on top of mathlib and
+The library contains 112 Lean files with 21,315 physical lines (`DimRed.lean` and `DimRed/`), of
+which 17,878 lines remain once comments and blank lines are removed, on top of mathlib and
 Lattice-Probability. The comparator sources under `DimRedAudit/` are counted separately: 16 files
 with 1,601 physical lines.
 
