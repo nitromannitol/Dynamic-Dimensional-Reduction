@@ -336,9 +336,6 @@ theorem blockEdge_two (d : ℕ) : blockEdge d 2 = (d : ℤ) - 1 := by
   · norm_num
   · rfl
 
--- the strong induction over the shift unfolds the ripple relation at two smaller
--- shifts at every step, which needs the extra budget
-set_option maxHeartbeats 4000000 in
 /-- The general-shift ripple relation, the proof of the statement labelled `prop:base_case` in `dimred-corrected-arxiv.tex`:
 the profile at absolute time `s + k + 1` is the profile at time `s + 1`, shifted
 outward by the whole shift `k`, for every `k`, not only `k = 1`
@@ -496,7 +493,10 @@ theorem ripple_shift (d : ℕ) (hd : 1 ≤ d) :
                 sandp d 4 (fun _ => 2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) (radial d x) := by
               rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                 hz, zero_mul, hAval, hB]
-              rcases hcase with hc | hc <;> rw [hc] <;> nlinarith [hxz, hs1]
+              have hds : (0 : ℤ) ≤ (d : ℤ) * ((s : ℤ) - 1) := mul_nonneg (Int.natCast_nonneg d)
+                (sub_nonneg.mpr (show (1 : ℤ) ≤ (s : ℤ) by exact_mod_cast hs1))
+              rcases hcase with hc | hc <;> rw [hc] <;> intro hf <;>
+                linarith only [hf, hxz, hds, Int.natCast_nonneg d]
             have h0 : odo d 4 (fun _ => 2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2) + 1) (radial d x)
                 = odo d 4 (fun _ => 2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) (radial d x) := by
               rw [odo_succ_eq d 4 (fun _ => 2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) (radial d x)
@@ -563,7 +563,8 @@ theorem ripple_shift (d : ℕ) (hd : 1 ≤ d) :
                   rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                     hAval, hB, hCval]
                   have hbnd := window_mul_gt d s x hd hxd h1 h2 hlen
-                  nlinarith [hbnd]
+                  intro hf
+                  linarith only [hf, hbnd]
                 · -- `C = s`: impossible (`blockEdge` strictly decreases)
                   exfalso
                   have heq : s + 1 + 1 = s + 2 := by omega
@@ -577,12 +578,14 @@ theorem ripple_shift (d : ℕ) (hd : 1 ≤ d) :
                   rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                     hAval, hB, hCval]
                   have hbnd := window_mul_gt d s x hd hxd h1 h2 hlen
-                  nlinarith [hbnd, hxd]
+                  intro hf
+                  linarith only [hf, hbnd, Int.natCast_nonneg x]
                 · -- `C = s`: no fire, trivial
                   apply closeBoundary
                   rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                     hAval, hB, hCval]
-                  nlinarith [hxd, hs1]
+                  intro hf
+                  linarith only [hf, mul_nonneg (Int.natCast_nonneg x) (Int.natCast_nonneg s)]
             · -- the right edge: window length exactly `1`
               have hC := rightval (by omega) hxdg
               rcases boundaryval hbeq with ⟨hAcond, hAval⟩ | ⟨hAcond, hAval⟩
@@ -590,12 +593,15 @@ theorem ripple_shift (d : ℕ) (hd : 1 ≤ d) :
                 apply closeBoundary
                 rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                   hAval, hB, hC]
-                nlinarith [hxd, hs1]
+                intro hf
+                linarith only [hf, mul_nonneg (Int.natCast_nonneg x)
+                  (sub_nonneg.mpr (show (1 : ℤ) ≤ (s : ℤ) by exact_mod_cast hs1))]
               · -- `A = s + 1`: no fire, trivial
                 apply closeBoundary
                 rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                   hAval, hB, hC]
-                nlinarith [hxd, hs1]
+                intro hf
+                linarith only [hf, mul_nonneg (Int.natCast_nonneg x) (Int.natCast_nonneg s)]
           · -- interior: `blockEdge d (s + 1) < x - 1`
             have hgt : blockEdge d (s + 1) < ((x - 1 : ℕ) : ℤ) := by omega
             have hlen : blockEdge d (s + 1) + 1 < blockEdge d s := by omega
@@ -649,19 +655,19 @@ theorem ripple_shift (d : ℕ) (hd : 1 ≤ d) :
                     rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                       hAval, hBval, hCval] at hf
                     have hbnd := window_mul_gt d s x hd hxd h1 h2 hlen
-                    nlinarith [hbnd, hxd]
+                    linarith only [hf, hbnd, Int.natCast_nonneg x]
                   · -- `C = s`: no fire, trivial (`++-`)
                     refine closeNoFire _ _ hBval htarget_final rfl ?_
                     intro hf
                     rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                       hAval, hBval, hCval] at hf
-                    nlinarith [hxd, hs1]
+                    linarith only [hf, mul_nonneg (Int.natCast_nonneg x) (Int.natCast_nonneg s)]
                 · have hC := rightval (by omega) hxdg
                   refine closeNoFire _ _ hBval htarget_final rfl ?_
                   intro hf
                   rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                     hAval, hBval, hC] at hf
-                  nlinarith [hxd, hs1]
+                  linarith only [hf, mul_nonneg (Int.natCast_nonneg x) (Int.natCast_nonneg s)]
               · -- `B = s`: fire, target `s + 1 = A`
                 have htarget_final :
                     odo d 4 (fun _ => 2 * (d : ℤ) + ((d : ℤ) - 1)) (s + 1) (radial d (x - (n + 2)))
@@ -683,13 +689,13 @@ theorem ripple_shift (d : ℕ) (hd : 1 ≤ d) :
                     rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                       hAval, hBval, hCval]
                     have hbnd := blockEdge_window_le' d s x hd hxd h2
-                    nlinarith [hbnd]
+                    linarith only [hbnd]
                 · have hC := rightval (by omega) hxdg
                   refine closeFire _ _ hBval htarget_final (by omega) ?_
                   rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                     hAval, hBval, hC]
                   have hbnd := blockEdge_window_le' d s x hd hxd h2
-                  nlinarith [hbnd]
+                  linarith only [hbnd]
             · -- `A = s`
               rcases keyval x (by omega) hxd h1 h2 with ⟨hBcond, hBval⟩ | ⟨hBcond, hBval⟩
               · -- `B = s + 1`: impossible
@@ -721,12 +727,12 @@ theorem ripple_shift (d : ℕ) (hd : 1 ≤ d) :
                     rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                       hAval, hBval, hCval] at hf
                     have hbnd := window_mul_gt d s x hd hxd h1 h2 hlen
-                    nlinarith [hbnd]
+                    linarith only [hf, hbnd]
                 · have hC := rightval (by omega) hxdg
                   refine closeNoFire _ _ hBval htarget_final rfl ?_
                   intro hf
                   rw [sandp, lap_radial d (2 * (d : ℤ) + ((d : ℤ) - 1)) (s + (n + 2)) x hxd,
                     hAval, hBval, hC] at hf
                   have hbnd := window_mul_gt d s x hd hxd h1 h2 hlen
-                  nlinarith [hbnd]
+                  linarith only [hf, hbnd]
 end DimRed
