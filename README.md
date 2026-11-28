@@ -7,7 +7,8 @@ A Lean 4 formalization of the paper
 
 > Ahmed Bou-Rabee,
 > [*Dynamic dimensional reduction in the Abelian sandpile*](https://arxiv.org/abs/2009.05968),
-> Communications in Mathematical Physics 390 (2022), 933–958.
+> Communications in Mathematical Physics 390 (2022), 933–958,
+> [doi:10.1007/s00220-022-04322-z](https://doi.org/10.1007/s00220-022-04322-z).
 
 Every numbered result of the paper is stated and proved in Lean, with no `sorry` and only the
 standard axioms. Nothing from the literature is assumed. The statements follow a corrected
