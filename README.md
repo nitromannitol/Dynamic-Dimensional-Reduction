@@ -10,10 +10,12 @@ A Lean 4 formalization of the paper
 > Communications in Mathematical Physics 390 (2022), 933–958,
 > [doi:10.1007/s00220-022-04322-z](https://doi.org/10.1007/s00220-022-04322-z).
 
-Every numbered result of the paper is stated and proved in Lean, with no `sorry` and only the
-standard axioms. Nothing from the literature is assumed. The statements follow a corrected
-edition of the arXiv source; the two main results, Theorem 1.1 and Corollary 1.1, are stated as
-published, with one quantifier made explicit.
+The paper studies the abelian sandpile on a cube in `ℤᵈ`, started from `2d` chips at every site
+and toppled in parallel. It proves the dimensional reduction conjecture of Fey, Levine and Peres
+for this sandpile, at every time, together with a self-similarity of the process near the corners
+of the cube. Every numbered result of the paper is proved in Lean, with only the standard axioms,
+and nothing from other works is assumed. The statements follow a corrected edition of the arXiv
+source; Theorem 1.1 and Corollary 1.1 are stated as published, with one quantifier made explicit.
 
 ## The paper
 
@@ -35,8 +37,8 @@ Simulations show two exact patterns, which the paper proves.
 - **Self-similarity.** Near a corner, the process on a large cube is the process on a smaller
   cube, until a boundary site of the smaller cube has toppled often enough.
 
-This proves the dimensional reduction conjecture of Fey, Levine and Peres (2010) on the
-hypercube. The proof is one induction over dimension, side length and time. It carries along
+The first pattern is the dimensional reduction conjecture of Fey, Levine and Peres (2010) on the
+hypercube. The proof is one induction over dimension, side length and time, which carries along
 the regularity estimates of Proposition 4.1.
 
 Precisely, let `N ≥ 1`, `d ≥ 2`, `M = ⌈N/2⌉`, and let `v_t^{(d,N)}` be the odometer of
@@ -77,7 +79,7 @@ other numbered result. Their only hypotheses are the ranges of `N`, `d`, `j`, `t
 How to read the statements:
 
 - The odometer of `s_0 ≡ 2d` is `DimRed.odoUnif d N t`, a function on all of `ℤᵈ` that vanishes
-  off the cube. The cube of side `N` is `[1 − ⌊N/2⌋, ⌈N/2⌉]ᵈ`, so odd and even `N` are covered.
+  off the cube.
 - The fundamental domain `S_M^{(d)}` is `DimRed.inSimplex d (DimRed.sideHalf N)`, with
   `DimRed.sideHalf N = ⌈N/2⌉`.
 - In part 1 the dimension is written `d + 1` with `d ≥ 1`, and the point `(x, 1)` is
@@ -145,14 +147,13 @@ source is [`paper/dimred-arxiv.tex`](paper/dimred-arxiv.tex).
 
 ## Scope
 
-- **The cube.** The cube of side `N` is `[1 − ⌊N/2⌋, ⌈N/2⌉]ᵈ`, and every function is `0` off it.
-  As in the paper, Sections 2.5 to 5 work on even cubes `N = 2M`. Theorem 1.1 and Corollary 1.1
-  are proved for every `N ≥ 1`.
+- **The cube.** The cube of side `N` is `[1 − ⌊N/2⌋, ⌈N/2⌉]ᵈ`, so odd and even `N` are covered,
+  and every function is `0` off it. As in the paper, Sections 2.5 to 5 work on even cubes
+  `N = 2M`. Theorem 1.1 and Corollary 1.1 are proved for every `N ≥ 1`.
 - **The initial condition.** The odometer is `v_0 = 0`, `v_{t+1} = v_t + 1{s_0 + Δv_t ≥ 2d}`.
   Theorem 1.1, Corollary 1.1 and Proposition 4.1 use `s_0 ≡ 2d`. The lemmas of Section 2 are
   stated for integer initial sandpiles that are bounded by `4d − 1`, symmetric or constant, as
   each lemma requires. Section 3 uses `s_0 ≡ 2d + (d − 1)` and `2d + (d_0 − 1)`.
-- **Suprema in `ℕ∞`.** `v_∞` is the supremum of `v_t` and `τ_j` an infimum, both in `ℕ∞`.
 - **Not formalized.** The open problems of Section 1 and the figures.
 
 ## Checking the proofs
@@ -257,13 +258,12 @@ tools/                  verify.py and the checker package it runs
 
 ## How this was built
 
-The Lean code was written by AI coding agents (Anthropic Claude models through Claude Code,
-OpenAI GPT models through the Codex CLI, and DeepSeek models for auxiliary proof search) under
-the close supervision of the author. The changes of the corrected edition, its corrections
-section and its new proofs were also drafted by these agents and checked by the author; the
-corrected edition ends with a statement on the use of artificial intelligence. Every proof is
-checked by the Lean kernel. The models and tools are listed in
-[`formalization.yaml`](formalization.yaml), following the
+The Lean code was written with AI assistance, using models from Anthropic (Claude) and OpenAI
+(GPT), and DeepSeek models for auxiliary proof search, under the direction of Ahmed Bou-Rabee.
+Every proof is checked by the Lean kernel. The changes of the corrected edition, its corrections
+section and its new proofs were also drafted with these models and checked by the author; the
+corrected edition ends with a statement on the use of artificial intelligence. The models and
+tools are listed in [`formalization.yaml`](formalization.yaml), following the
 [mathlib-initiative](https://github.com/mathlib-initiative/formalization.yaml) standard.
 
 ## Authors and citation
