@@ -211,7 +211,7 @@ It is a public repository, pinned in [`lake-manifest.json`](lake-manifest.json):
 - Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
   `bbe0b90a7cf0517db0578139aaab7f152edbc45e`.
 
-The toolchain is Lean `v4.32.0`, with mathlib at `81a5d257c8e410db227a6665ed08f64fea08e997`.
+The toolchain is Lean `v4.35.0-rc2`, with mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 `import DimRed` loads the main theorems and what they use.
 
 `python3 tools/verify.py` runs the repository's checks. It needs Python 3.10 or newer and PyYAML
