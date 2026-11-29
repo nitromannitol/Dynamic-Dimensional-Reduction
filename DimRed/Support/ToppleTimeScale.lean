@@ -491,7 +491,7 @@ theorem toppleTime_mono_scale_dim2 (d a b : ℕ) (hd : 1 ≤ d) (ha : 1 ≤ a) (
   have hbT : (b : ℤ) ≤ odoUnif d (2 * b) T (cornerPoint d b) := by
     have h := (toppleTime_le_iff d b hd hb1 hhitb (T : ℕ∞)).mp hTle
     obtain ⟨n, hn, hn1, hnval⟩ := h
-    have hnT : n ≤ T := ENat.coe_le_coe.mp hn
+    have hnT : n ≤ T := ENat.natCast_le_natCast.mp hn
     have hmono' : odoUnif d (2 * b) n (cornerPoint d b)
         ≤ odoUnif d (2 * b) T (cornerPoint d b) :=
       odo_mono d (2 * b) (fun _ => 2 * (d : ℤ)) hnT _
@@ -511,7 +511,7 @@ theorem toppleTime_mono_scale_dim2 (d a b : ℕ) (hd : 1 ≤ d) (ha : 1 ≤ a) (
   have hT1 : 1 ≤ T := by
     have h1 : (1 : ℕ∞) ≤ toppleTime d b := one_le_toppleTime d b
     have h2 : (1 : ℕ∞) ≤ (T : ℕ∞) := le_trans h1 hTle
-    exact ENat.coe_le_coe.mp h2
+    exact ENat.natCast_le_natCast.mp h2
   have hle := (toppleTime_le_iff d a hd ha hhita (T : ℕ∞)).mpr
   exact absurd (hle ⟨T, le_rfl, ⟨hT1, haT⟩⟩) (not_le.mpr hTlt)
 
@@ -536,7 +536,7 @@ theorem toppleTime_mono_scale_succ (d c : ℕ) (hd : 1 ≤ d) (hc : 1 ≤ c)
   have hbT : ((c + 1 : ℕ) : ℤ) ≤ odoUnif d (2 * (c + 1)) T (cornerPoint d (c + 1)) := by
     have h := (toppleTime_le_iff d (c + 1) hd (by omega) hhitc1 (T : ℕ∞)).mp hTle
     obtain ⟨n, hn, hn1, hnval⟩ := h
-    have hnT : n ≤ T := ENat.coe_le_coe.mp hn
+    have hnT : n ≤ T := ENat.natCast_le_natCast.mp hn
     have hmono' := odo_mono d (2 * (c + 1)) (fun _ => 2 * (d : ℤ)) hnT (cornerPoint d (c + 1))
     simp only [odoUnif] at hmono' hnval ⊢
     linarith
@@ -547,7 +547,7 @@ theorem toppleTime_mono_scale_succ (d c : ℕ) (hd : 1 ≤ d) (hc : 1 ≤ c)
     linarith
   have hT1 : 1 ≤ T := by
     have h1 : (1 : ℕ∞) ≤ toppleTime d (c + 1) := one_le_toppleTime d (c + 1)
-    exact ENat.coe_le_coe.mp (le_trans h1 hTle)
+    exact ENat.natCast_le_natCast.mp (le_trans h1 hTle)
   have hle := (toppleTime_le_iff d c hd hc hhitc (T : ℕ∞)).mpr
   exact absurd (hle ⟨T, le_rfl, ⟨hT1, hcT⟩⟩) (not_le.mpr hTlt)
 

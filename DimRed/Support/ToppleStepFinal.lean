@@ -770,7 +770,7 @@ theorem topple_step_of_earlier (d M t : ℕ) (hd : 1 ≤ d) (hM : 2 ≤ M)
   have hTpos : 1 ≤ T := by
     have htop := one_le_toppleTime d (M - 1)
     rw [hT] at htop
-    exact ENat.coe_le_coe.mp htop
+    exact ENat.natCast_le_natCast.mp htop
   have hconsAt : ∀ s, s ≤ t → RegConsist d M s := by
     intro s hs
     rcases Nat.lt_or_ge s t with h | h
@@ -785,7 +785,7 @@ theorem topple_step_of_earlier (d M t : ℕ) (hd : 1 ≤ d) (hM : 2 ≤ M)
       odoUnif d (2 * M) s y = odoUnif d (2 * (M - 1)) s (fun i => y i - 1) := by
     intro s hs
     exact selfsim_shift_of_simplex hM (selfsim_shift_simplex_of_regConsist hM (hconsAt s (le_trans hs hTt))
-      (by rw [hT]; exact ENat.coe_le_coe.mpr hs))
+      (by rw [hT]; exact ENat.natCast_le_natCast.mpr hs))
   have hbase : simplexMax d M (fun x =>
       odoUnif d (2 * M) (T + 2) x - odoUnif d (2 * M) T x) ≤ 1 := by
     rcases (show d = 1 ∨ 2 ≤ d by omega) with hd1 | hd2
@@ -806,7 +806,7 @@ theorem topple_step_of_earlier (d M t : ℕ) (hd : 1 ≤ d) (hM : 2 ≤ M)
             fun _ _ _ => le_refl _⟩
         have hgap := one_dim_tau_gap M t hM3 ht hconsist (fun q' hq' => by
           have hq'T : (q' : ℕ∞) ≤ (T : ℕ∞) := by rw [← hT]; exact le_trans hq' hmono
-          have hC := hconsAt q' (le_trans (ENat.coe_le_coe.mp hq'T) hTt)
+          have hC := hconsAt q' (le_trans (ENat.natCast_le_natCast.mp hq'T) hTt)
           constructor
           · have h := hC (M - 1) (by omega) (by omega) (le_trans hq' hmono)
               (fun _ => (M : ℤ)) hxM (fun _ => by rw [hc1]; omega)
@@ -832,10 +832,10 @@ theorem topple_step_of_earlier (d M t : ℕ) (hd : 1 ≤ d) (hM : 2 ≤ M)
         rw [← hn] at hgap
         have hnT : n + 2 ≤ T := by
           have h2 : ((n + 2 : ℕ) : ℕ∞) ≤ (T : ℕ∞) := by push_cast; exact hgap
-          exact ENat.coe_le_coe.mp h2
+          exact ENat.natCast_le_natCast.mp h2
         have hlow : toppleTime 1 (M - 1 - 1) ≤ ((T - 1 : ℕ) : ℕ∞) := by
           rw [show M - 1 - 1 = M - 2 by omega, ← hn]
-          exact ENat.coe_le_coe.mpr (by omega)
+          exact ENat.natCast_le_natCast.mpr (by omega)
         have htop := (hprior 1 (M - 1) (T - 1) (Or.inr (Or.inl ⟨rfl, by omega⟩)) le_rfl
           (by omega)).1.2.2.2.2 hlow
         rw [show T - 1 + 2 = T + 1 by omega] at htop

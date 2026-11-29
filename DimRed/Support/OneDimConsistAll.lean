@@ -127,8 +127,8 @@ theorem toppleTime_succ_lower
           (n : ℕ∞)).2 ⟨n, le_rfl, hn1, hnval⟩
       rw [← hq] at htn
       exact htn
-    have hnq' : n ≤ q := ENat.coe_le_coe.mp hnq
-    have hqn' : q ≤ n := ENat.coe_le_coe.mp hq_n
+    have hnq' : n ≤ q := ENat.natCast_le_natCast.mp hnq
+    have hqn' : q ≤ n := ENat.natCast_le_natCast.mp hq_n
     have hn : n = q := Nat.le_antisymm hnq' hqn'
     have hcorner_low : cornerPoint 1 (M - 2) =
         fun _ => ((M - 2 : ℕ) : ℤ) := by
@@ -143,7 +143,7 @@ theorem toppleTime_succ_lower
     have hqpos : 1 ≤ q := by
       have h := one_le_toppleTime 1 (M - 2)
       rw [← hq] at h
-      exact ENat.coe_le_coe.mp h
+      exact ENat.natCast_le_natCast.mp h
     have hprev :
         odoUnif 1 (2 * (M - 2)) (q - 1) (fun _ => ((M - 2 : ℕ) : ℤ)) ≤
           ((M - 2 : ℕ) : ℤ) - 1 := by
@@ -215,15 +215,15 @@ theorem toppleTime_succ_lower
           (n : ℕ∞)).2 ⟨n, le_rfl, hn1, hnval⟩
       rw [← hT] at htn
       exact htn
-    have hnT' : n ≤ T := ENat.coe_le_coe.mp hnT
-    have hTn' : T ≤ n := ENat.coe_le_coe.mp hT_n
+    have hnT' : n ≤ T := ENat.natCast_le_natCast.mp hnT
+    have hTn' : T ≤ n := ENat.natCast_le_natCast.mp hT_n
     have hn : n = T := Nat.le_antisymm hnT' hTn'
     simpa [hn] using hnval
   have hqT : q ≤ T := by
     by_contra hnot
     have hTq : T < q := by omega
     have hTlelow : (T : ℕ∞) ≤ toppleTime 1 (M - 2) := by
-      exact le_trans (ENat.coe_le_coe.mpr (show T ≤ q by omega)) (le_of_eq hq)
+      exact le_trans (ENat.natCast_le_natCast.mpr (show T ≤ q by omega)) (le_of_eq hq)
     have hcrossT := hconsist T hTlelow
     have hlowT :
         odoUnif 1 (2 * (M - 2)) T (fun _ => ((M - 2 : ℕ) : ℤ)) <
@@ -283,7 +283,7 @@ theorem toppleTime_succ_lower
     toppleTime 1 (M - 2) + 2 = (q : ℕ∞) + 2 := by rw [← hq]; rfl
     _ = ((q + 2 : ℕ) : ℕ∞) := by
       norm_num [ENat.coe_add]
-    _ ≤ (T : ℕ∞) := ENat.coe_le_coe.mpr hq2T
+    _ ≤ (T : ℕ∞) := ENat.natCast_le_natCast.mpr hq2T
     _ = toppleTime 1 (M - 1) := hT
 
 /-- The `hdouble` input of `toppleTime_succ_lower` is vacuously true.  At the
@@ -736,7 +736,7 @@ theorem toppleTime_one_two : toppleTime 1 2 = 3 := by
     have hmem := (toppleTime_le_iff 1 2 (by norm_num) (by omega)
       ⟨3, by norm_num, by rw [hc]; exact h3⟩ (2 : ℕ∞)).mp hcon
     obtain ⟨n, hn, hn1, hnval⟩ := hmem
-    have hn2 : n ≤ 2 := ENat.coe_le_coe.mp hn
+    have hn2 : n ≤ 2 := ENat.natCast_le_natCast.mp hn
     -- the odometer is monotone in time, so it is at most one for `n ≤ 2`
     have hmono : odoUnif 1 4 n (fun _ : Fin 1 => (2 : ℤ))
         ≤ odoUnif 1 4 2 (fun _ : Fin 1 => (2 : ℤ)) :=
@@ -759,7 +759,7 @@ theorem toppleTime_one_two : toppleTime 1 2 = 3 := by
     rw [hT] at hcon
     have hT3 : T < 3 := ENat.coe_lt_coe.mp hcon
     have hT2 : T ≤ 2 := by omega
-    exact hgt (by rw [hT]; exact ENat.coe_le_coe.mpr hT2)
+    exact hgt (by rw [hT]; exact ENat.natCast_le_natCast.mpr hT2)
   exact le_antisymm hle hge
 theorem one_dim_tau_gap (M t : ℕ) (hM : 3 ≤ M) (ht : toppleTime 1 (M - 1) ≤ (t : ℕ∞))
     (hconsist : RegConsist 1 M t)
@@ -849,7 +849,7 @@ theorem one_dim_tau_gap (M t : ℕ) (hM : 3 ≤ M) (ht : toppleTime 1 (M - 1) �
               (q' : ℕ∞)).mp (le_of_eq hq'.symm)
             obtain ⟨n, hn, hn1, hnval⟩ := hle
             have hq'le : (q' : ℕ∞) ≤ toppleTime 1 (M - 2) := le_of_eq hq'
-            have hnq : n ≤ q' := ENat.coe_le_coe.mp hn
+            have hnq : n ≤ q' := ENat.natCast_le_natCast.mp hn
             have hmono : odoUnif 1 (2 * (M - 2)) n (cornerPoint 1 (M - 2))
                 ≤ odoUnif 1 (2 * (M - 2)) q' (cornerPoint 1 (M - 2)) :=
               odo_mono 1 (2 * (M - 2)) (fun _ => 2) hnq (cornerPoint 1 (M - 2))
@@ -885,12 +885,12 @@ theorem one_dim_tau_gap (M t : ℕ) (hM : 3 ≤ M) (ht : toppleTime 1 (M - 1) �
         have hle : q' ≤ 1 := by
           have h2 : (q' : ℕ∞) ≤ toppleTime 1 (3 - 2) := le_of_eq hq'
           rw [show (3 : ℕ) - 2 = 1 by norm_num, h1] at h2
-          exact ENat.coe_le_coe.mp h2
+          exact ENat.natCast_le_natCast.mp h2
         have hge : 1 ≤ q' := by
           have h2 : (1 : ℕ∞) ≤ (q' : ℕ∞) := by
             rw [hq']
             exact one_le_toppleTime 1 (3 - 2)
-          exact ENat.coe_le_coe.mp h2
+          exact ENat.natCast_le_natCast.mp h2
         omega
       subst hq1
       have hc : cornerPoint 1 2 = (fun _ : Fin 1 => (2 : ℤ)) := by
@@ -977,7 +977,7 @@ theorem toppleTime_mono_scale (a b : ℕ) (ha : 1 ≤ a) (hab : a ≤ b)
   have hbT : (b : ℤ) ≤ odoUnif 1 (2 * b) T (cornerPoint 1 b) := by
     have h := (toppleTime_le_iff 1 b (by norm_num) hb1 hhitb (T : ℕ∞)).mp hTle
     obtain ⟨n, hn, hn1, hnval⟩ := h
-    have hnT : n ≤ T := ENat.coe_le_coe.mp hn
+    have hnT : n ≤ T := ENat.natCast_le_natCast.mp hn
     have hmono' : odoUnif 1 (2 * b) n (cornerPoint 1 b)
         ≤ odoUnif 1 (2 * b) T (cornerPoint 1 b) :=
       odo_mono 1 (2 * b) (fun _ => 2) hnT _
@@ -1015,7 +1015,7 @@ theorem toppleTime_mono_scale (a b : ℕ) (ha : 1 ≤ a) (hab : a ≤ b)
       have h1 : (1 : ℕ∞) ≤ (T : ℕ∞) := by
         have h2 : (1 : ℕ∞) ≤ toppleTime 1 b := one_le_toppleTime 1 b
         exact le_trans h2 hTle
-      exact ENat.coe_le_coe.mp h1, by
+      exact ENat.natCast_le_natCast.mp h1, by
       rw [hcornera]; exact le_of_lt haT⟩
   exact absurd hle (not_le.mpr hTlt)
 end DimRed
