@@ -8,14 +8,14 @@
    "subDir": null,
    "scope": "",
    "rev": "4813e841be22ce80bb1ad2d24ba606a63eb98b8a",
-   "name": "«lattice-probability»",
+   "name": "\u00ablattice-probability\u00bb",
    "manifestFile": "lake-manifest.json",
    "inputRev": "4813e841be22ce80bb1ad2d24ba606a63eb98b8a",
    "inherited": false,
    "configFile": "lakefile.lean"
   },
   {
-   "url": "https://github.com/leanprover-community/mathlib4.git",
+   "url": "https://github.com/leanprover-community/mathlib4",
    "type": "git",
    "subDir": null,
    "scope": "",
@@ -123,7 +123,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "«dynamic-dimensional-reduction»",
+ "name": "\u00abdynamic-dimensional-reduction\u00bb",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }
