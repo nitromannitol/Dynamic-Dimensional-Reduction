@@ -154,7 +154,7 @@ theorem toppleTime_succ_lower
       · have hqprevpos : 1 ≤ q - 1 := by omega
         have hqprevlt : ((q - 1 : ℕ) : ℕ∞) < toppleTime 1 (M - 2) := by
           rw [← hq]
-          exact ENat.coe_lt_coe.mpr (show q - 1 < q by omega)
+          exact ENat.natCast_lt_natCast.mpr (show q - 1 < q by omega)
         have hlt := odo_corner_lt_of_lt_toppleTime 1 (M - 2)
           (by norm_num) hlow (q - 1) hqprevlt hqprevpos
         have hcorner : cornerPoint 1 (M - 2) =
@@ -234,7 +234,7 @@ theorem toppleTime_succ_lower
         omega
       · have hTpos : 1 ≤ T := by omega
         have hTlt : (T : ℕ∞) < toppleTime 1 (M - 2) := by
-          exact (ENat.coe_lt_coe.mpr hTq).trans_eq hq
+          exact (ENat.natCast_lt_natCast.mpr hTq).trans_eq hq
         have hlt := odo_corner_lt_of_lt_toppleTime 1 (M - 2)
           (by norm_num) hlow T hTlt hTpos
         have hcorner := hcorner_low
@@ -282,7 +282,7 @@ theorem toppleTime_succ_lower
   calc
     toppleTime 1 (M - 2) + 2 = (q : ℕ∞) + 2 := by rw [← hq]; rfl
     _ = ((q + 2 : ℕ) : ℕ∞) := by
-      norm_num [ENat.coe_add]
+      norm_num [ENat.natCast_add]
     _ ≤ (T : ℕ∞) := ENat.natCast_le_natCast.mpr hq2T
     _ = toppleTime 1 (M - 1) := hT
 
@@ -342,7 +342,7 @@ theorem one_dim_double (M q : ℕ) (hM : 4 ≤ M)
       (fun _ : Fin 1 => ((M - 1 : ℕ) : ℤ)) := by
     by_contra hcon
     push Not at hcon
-    rw [if_neg (show ¬ (2 ≤ sandp 1 (2 * (M - 1)) (fun _ => 2) q
+    rw [ite_eq_right (show ¬ (2 ≤ sandp 1 (2 * (M - 1)) (fun _ => 2) q
       (fun _ : Fin 1 => ((M - 1 : ℕ) : ℤ))) from not_le.mpr hcon)] at hstep
     rw [hlarge] at hstep
     omega
@@ -660,7 +660,7 @@ theorem sandp_corner_two :
     exact h'
   have h2 : odo 1 4 (fun _ => 2) 2 (fun _ : Fin 1 => (2 : ℤ)) = 1 := by
     rw [odo_succ_eq 1 4 (fun _ => 2) 1 _ hcube, h1]
-    rw [if_neg (by rw [sandp_corner_one]; norm_num)]
+    rw [ite_eq_right (by rw [sandp_corner_one]; norm_num)]
     norm_num
   rw [sandp, lap]
   rw [h2]
@@ -697,7 +697,7 @@ theorem sandp_corner_two :
       exact h'
     rw [h1']
     norm_num
-    rw [if_pos sandp_corner_one_neighbour]
+    rw [ite_eq_left sandp_corner_one_neighbour]
     norm_num
   norm_num at hone ⊢
   linarith [hone]
@@ -716,16 +716,16 @@ theorem toppleTime_one_two : toppleTime 1 2 = 3 := by
     norm_num
   have h1 : odo 1 4 (fun _ => 2) 1 (fun _ : Fin 1 => (2 : ℤ)) = 1 := by
     simp only [odo]
-    rw [if_pos hcube]
+    rw [ite_eq_left hcube]
     norm_num [lap, nbrSum, Fin.sum_univ_one, unit]
   have h2 : odo 1 4 (fun _ => 2) 2 (fun _ : Fin 1 => (2 : ℤ)) = 1 := by
     rw [odo_succ_eq 1 4 (fun _ => 2) 1 _ hcube, h1]
-    rw [if_neg (by rw [sandp_corner_one]; norm_num)]
+    rw [ite_eq_right (by rw [sandp_corner_one]; norm_num)]
     norm_num
   have h3 : 2 ≤ odo 1 4 (fun _ => 2) 3 (fun _ : Fin 1 => (2 : ℤ)) := by
     rw [odo_succ_eq 1 4 (fun _ => 2) 2 _ hcube, h2]
     norm_num
-    rw [if_pos sandp_corner_two]
+    rw [ite_eq_left sandp_corner_two]
     norm_num
   have hle : toppleTime 1 2 ≤ 3 := by
     rw [toppleTime_eq_corner 1 2 (by norm_num) (by omega)]
@@ -757,7 +757,7 @@ theorem toppleTime_one_two : toppleTime 1 2 = 3 := by
     -- `τ_2 < 3` and `τ_2 ≤ 3` make `τ_2` a natural number below three
     obtain ⟨T, hT, _⟩ := (WithTop.le_coe_iff).mp hle
     rw [hT] at hcon
-    have hT3 : T < 3 := ENat.coe_lt_coe.mp hcon
+    have hT3 : T < 3 := ENat.natCast_lt_natCast.mp hcon
     have hT2 : T ≤ 2 := by omega
     exact hgt (by rw [hT]; exact ENat.natCast_le_natCast.mpr hT2)
   exact le_antisymm hle hge
@@ -913,12 +913,12 @@ theorem one_dim_tau_gap (M t : ℕ) (hM : 3 ≤ M) (ht : toppleTime 1 (M - 1) �
         exact h'
       have h2v : odo 1 4 (fun _ => 2) 2 (fun _ : Fin 1 => (2 : ℤ)) = 1 := by
         rw [odo_succ_eq 1 4 (fun _ => 2) 1 _ hcube, h1v]
-        rw [if_neg (by rw [sandp_corner_one]; norm_num)]
+        rw [ite_eq_right (by rw [sandp_corner_one]; norm_num)]
         norm_num
       have h3v : 2 ≤ odo 1 4 (fun _ => 2) 3 (fun _ : Fin 1 => (2 : ℤ)) := by
         rw [odo_succ_eq 1 4 (fun _ => 2) 2 _ hcube, h2v]
         norm_num
-        rw [if_pos sandp_corner_two]
+        rw [ite_eq_left sandp_corner_two]
         norm_num
       rw [hc]
       -- the hypothesis `hdbl` is false at `M = 3`: the corner of the side-four

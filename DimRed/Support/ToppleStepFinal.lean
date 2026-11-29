@@ -61,10 +61,10 @@ theorem odoUnif_succ_shift_of_nbrSum {d M s : ℕ} (hM : 2 ≤ M) (y : Site d) (
   simp only [odoUnif] at h0 ⊢
   simp only [odo, lap]
   by_cases hin : inCube d (2 * M) y
-  · rw [if_pos hin, if_pos (hc.mp hin)]
+  · rw [ite_eq_left hin, ite_eq_left (hc.mp hin)]
     simp only [h0, hn']
     rfl
-  · rw [if_neg hin, if_neg (fun h => hin (hc.mpr h))]
+  · rw [ite_eq_right hin, ite_eq_right (fun h => hin (hc.mpr h))]
 
 /-- The self-similarity identity at scale `M` against `M - 1`, on every point of
 `ℤ^d` with all coordinates at least two, from its form on the sorted domain. -/
@@ -159,7 +159,7 @@ theorem odoUnif_dim_one_zero_eq_one (M s : ℕ) :
   have he : (fun k : Fin 1 => if k = 0 then 1 - (fun _ : Fin 1 => (1 : ℤ)) 0
       else (fun _ : Fin 1 => (1 : ℤ)) k) = fun _ => (0 : ℤ) := by
     funext k
-    rw [if_pos (Fin.eq_zero k)]
+    rw [ite_eq_left (Fin.eq_zero k)]
     norm_num
   rw [he] at h
   exact h
@@ -473,14 +473,14 @@ theorem odoUnif_snoc_one_le (e N s : ℕ) (he : 1 ≤ e) (x : Site e) :
     · exact le_refl _
   have hu1 : ∀ t y, ¬ inCube (e + 1) N y → u t y = 0 := by
     intro t y hy
-    simp only [u, if_neg hy]
+    simp only [u, ite_eq_right hy]
   have hu_snoc : ∀ t (z : Site e) (c : ℤ), loCoord N ≤ c → c ≤ hiCoord N →
       u t (Fin.snoc z c) = odoUnif e N t z := by
     intro t z c h0 h1
     simp only [u]
     by_cases hz : inCube e N z
-    · rw [if_pos ((inCube_snoc z c).mpr ⟨hz, h0, h1⟩), Fin.init_snoc]
-    · rw [if_neg (fun h => hz ((inCube_snoc z c).mp h).1)]
+    · rw [ite_eq_left ((inCube_snoc z c).mpr ⟨hz, h0, h1⟩), Fin.init_snoc]
+    · rw [ite_eq_right (fun h => hz ((inCube_snoc z c).mp h).1)]
       exact (odo_eq_zero_outside _ _ _ _ _ hz).symm
   have hu_le : ∀ t (z : Site e) (c : ℤ), u t (Fin.snoc z c) ≤ odoUnif e N t z := by
     intro t z c
@@ -826,7 +826,7 @@ theorem topple_step_of_earlier (d M t : ℕ) (hd : 1 ≤ d) (hM : 2 ≤ M)
         have hfin : toppleTime 1 (M - 2) ≠ ⊤ := by
           intro h
           rw [h, top_add] at hgap
-          exact ENat.coe_ne_top T (top_le_iff.mp hgap)
+          exact ENat.natCast_ne_top T (top_le_iff.mp hgap)
         obtain ⟨n, hn⟩ := WithTop.ne_top_iff_exists.mp hfin
         replace hn : (n : ℕ∞) = toppleTime 1 (M - 2) := hn
         rw [← hn] at hgap

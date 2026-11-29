@@ -97,15 +97,15 @@ theorem nbrSum_extend_le (d m t : ℕ) (y : Site d) :
   have h1 : (if inCube d (2 * m) (y + unit i) then odoUnif d (2 * m) t (y + unit i) else 0)
       ≤ odo d (2 * m) (fun _ => 2 * (d : ℤ)) t (y + unit i) := by
     by_cases hh : inCube d (2 * m) (y + unit i)
-    · simp only [hh, if_true, odoUnif, le_refl]
-    · simp only [hh, if_false]
+    · simp only [hh, ite_true, odoUnif, le_refl]
+    · simp only [hh, ite_false]
       have hnn := odo_nonneg d (2 * m) (fun _ => 2 * (d : ℤ)) t (y + unit i)
       simpa [odoUnif] using hnn
   have h2 : (if inCube d (2 * m) (y - unit i) then odoUnif d (2 * m) t (y - unit i) else 0)
       ≤ odo d (2 * m) (fun _ => 2 * (d : ℤ)) t (y - unit i) := by
     by_cases hh : inCube d (2 * m) (y - unit i)
-    · simp only [hh, if_true, odoUnif, le_refl]
-    · simp only [hh, if_false]
+    · simp only [hh, ite_true, odoUnif, le_refl]
+    · simp only [hh, ite_false]
       have hnn := odo_nonneg d (2 * m) (fun _ => 2 * (d : ℤ)) t (y - unit i)
       simpa [odoUnif] using hnn
   linarith
@@ -121,16 +121,16 @@ theorem nbrSum_extend_nonneg (d m t : ℕ) (y : Site d) :
   intro i _
   have h1 : (0 : ℤ) ≤ (if inCube d (2 * m) (y + unit i) then odoUnif d (2 * m) t (y + unit i) else 0) := by
     by_cases hh : inCube d (2 * m) (y + unit i)
-    · simp only [hh, if_true]
+    · simp only [hh, ite_true]
       have hnn := odo_nonneg d (2 * m) (fun _ => 2 * (d : ℤ)) t (y + unit i)
       simpa [odoUnif] using hnn
-    · simp only [hh, if_false, le_refl]
+    · simp only [hh, ite_false, le_refl]
   have h2 : (0 : ℤ) ≤ (if inCube d (2 * m) (y - unit i) then odoUnif d (2 * m) t (y - unit i) else 0) := by
     by_cases hh : inCube d (2 * m) (y - unit i)
-    · simp only [hh, if_true]
+    · simp only [hh, ite_true]
       have hnn := odo_nonneg d (2 * m) (fun _ => 2 * (d : ℤ)) t (y - unit i)
       simpa [odoUnif] using hnn
-    · simp only [hh, if_false, le_refl]
+    · simp only [hh, ite_false, le_refl]
   linarith
 
 
@@ -168,9 +168,9 @@ theorem foldPoint_sub_one (d m : ℕ) (z : Site d) (hz : ∀ k : Fin d, 1 < z k)
   funext k
   rw [foldPoint_apply, foldPoint_apply]
   have hz1 : 1 ≤ z k := by have := hz k; omega
-  rw [if_pos hz1]
+  rw [ite_eq_left hz1]
   have hz1' : 1 ≤ z k - 1 := by have := hz k; omega
-  rw [if_pos hz1']
+  rw [ite_eq_left hz1']
 
 
 
@@ -279,7 +279,7 @@ theorem gt_one_toSimplexPoint_of_gt_one (d m : ℕ) (z : Site d)
   -- `foldPoint` of a point above two is the point itself
   rw [foldPoint_apply]
   have hzi : (1 : ℤ) ≤ z i := by have := hz i; omega
-  rw [if_pos hzi]
+  rw [ite_eq_left hzi]
   have := hz i
   omega
 
