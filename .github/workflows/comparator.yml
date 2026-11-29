@@ -23,7 +23,7 @@ concurrency:
 
 env:
   COMPARATOR_REV: "575674928e239f5bc452aab72d1dd7b0f1326494"  # leanprover/comparator
-  LEAN4EXPORT_REV: "4e7915201d3f9f04470d9eae002fa695f7cdc589"  # MUST match ./lean-toolchain (the revision Lattice-Probability uses)
+  LEAN4EXPORT_REV: "v4.35.0-rc2"  # MUST match ./lean-toolchain
   NANODA_REV: "6ae1f0cd962f081f6c423454c5da729d841236a7"      # ammkrn/nanoda_lib
   LANDRUN_REV: "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4"     # Zouuup/landrun (v0.1.18)
 
