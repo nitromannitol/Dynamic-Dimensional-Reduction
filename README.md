@@ -10,12 +10,10 @@ A Lean 4 formalization of the paper
 > Communications in Mathematical Physics 390 (2022), 933–958,
 > [doi:10.1007/s00220-022-04322-z](https://doi.org/10.1007/s00220-022-04322-z).
 
-The paper studies the abelian sandpile on a cube in `ℤᵈ`, started from `2d` chips at every site
-and toppled in parallel. It proves the dimensional reduction conjecture of Fey, Levine and Peres
-for this sandpile, at every time, together with a self-similarity of the process near the corners
-of the cube. Every numbered result of the paper is proved in Lean, with only the standard axioms,
-and nothing from other works is assumed. The statements follow a corrected edition of the arXiv
-source; Theorem 1.1 and Corollary 1.1 are stated as published, with one quantifier made explicit.
+Start the abelian sandpile from $2d$ chips at each site of a cube in $\mathbb Z^d$ and topple unstable sites in parallel.
+The odometer counts the topplings at each site. On the central slice it agrees at every time with the odometer on the cube in dimension $d-1$.
+Near a corner the same odometer agrees with that on a smaller cube until a boundary site there has toppled often enough.
+Lean proves every numbered result of the corrected paper.
 
 ## The paper
 
