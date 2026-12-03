@@ -13,9 +13,9 @@ All 29 statements in `ledger/manifest.yaml` are proved, with no added axiom and 
 | Lean toolchain | `leanprover/lean4:v4.35.0-rc2` |
 | Mathlib revision | `065356127b1dc0016f66b7283ce0ce2c4055aa55` |
 | Paper (`paper/corrected-arxiv/dimred-corrected-arxiv.tex`) SHA-256 | `806f174363fddf146ada5a571b93c02b95b9983dc294d00dac2e0db8c3b917eb` |
-| Build | succeeded, 9045 jobs |
+| Build | succeeded, 9046 jobs |
 | Build warnings | 0 |
-| Generated | 2026-11-29 |
+| Generated | 2026-12-02 |
 
 ## Reproducing it
 
