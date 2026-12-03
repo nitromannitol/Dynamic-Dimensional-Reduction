@@ -55,6 +55,7 @@ and 5.1.
 |---|---|---|
 | physical cube | `inCube d N` / `Corrected.CubeSite d N` | Coordinates from `1-N/2` through `(N+1)/2`; the site subtype is used for piles. |
 | sorted fundamental domain | `inSimplex d M` / `Corrected.SimplexSite d M` | `M >= x_1 >= ... >= x_d >= 1`. |
+| cube symmetry orbit representative | `DimRed.existsUnique_cubeSym_inSimplex` | Each cube site has exactly one point in the closed simplex in its masked-permutation orbit. The fold is invariant under these symmetries and fixes every simplex point. |
 | physical odometer | `odo d N s₀ t` | Literal threshold recursion, zero outside the cube. Uniform specialization is `odoUnif`. |
 | physical pile | `Corrected.pile d N s₀ t` | `s₀ + lap(odo)` evaluated only on a physical cube site; `sandp_succ` proves the source mutual recursion. |
 | terminal odometer | `odoInf` / `odoInfUnif` | Supremum in ENat; infinity is retained. Uniform positive-dimensional finiteness is proved. |

@@ -1,4 +1,5 @@
 import DimRed.MainTheorems
+import DimRed.Support.OrbitRepresentative
 import DimRed.Frozen.Definitions.FoldedLift
 import DimRed.Frozen.Definitions.FoldedNeighbors
 import DimRed.Frozen.Definitions.FoldedOdometer
@@ -10,7 +11,8 @@ import DimRed.Frozen.Definitions.Maximum
 # Axioms audit
 
 Building this module prints the axiom dependencies of the results restated in
-`DimRed/MainTheorems.lean` and of the six definitional statements of `DimRed/Frozen/Definitions/`.
+`DimRed/MainTheorems.lean` the six definitional statements of `DimRed/Frozen/Definitions/`, and the cube orbit
+representative results.
 Each must report exactly the three standard foundational axioms of Mathlib: `propext`,
 `Classical.choice`, `Quot.sound`; `scripts/check_axioms.py` checks the report against an explicit
 list of theorems.
@@ -57,3 +59,7 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms DimRed.Frozen.pile_definition
 #print axioms DimRed.Frozen.terminal_pile_characterization
 #print axioms DimRed.Frozen.maximum_definition
+
+#print axioms DimRed.toSimplexPointN_cubeSym
+#print axioms DimRed.toSimplexPointN_eq_self
+#print axioms DimRed.existsUnique_cubeSym_inSimplex

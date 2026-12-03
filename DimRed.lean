@@ -44,6 +44,7 @@ import DimRed.Support.OneDimStrongFacet
 import DimRed.Support.OneDimTerminal
 import DimRed.Support.OneDimWeak
 import DimRed.Support.SandpileFromOdo
+import DimRed.Support.OrbitRepresentative
 import DimRed.Support.SnocSimplex
 import DimRed.Support.ToppleTime
 import DimRed.Support.OneDimBoundaryAlt

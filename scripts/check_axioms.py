@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Require one exact standard-axiom report for each result restated in DimRed/MainTheorems.lean
-and for each definitional statement of DimRed/Frozen/Definitions/.
+and for each definitional statement of DimRed/Frozen/Definitions/, and the cube orbit
+representative results.
 
     lake build DimRed.Meta.AxiomsAudit 2>&1 | tee axioms-audit.log
     python3 scripts/check_axioms.py axioms-audit.log
@@ -40,6 +41,9 @@ expected = {
     'DimRed.Frozen.pile_definition',
     'DimRed.Frozen.terminal_pile_characterization',
     'DimRed.Frozen.maximum_definition',
+    'DimRed.toSimplexPointN_cubeSym',
+    'DimRed.toSimplexPointN_eq_self',
+    'DimRed.existsUnique_cubeSym_inSimplex',
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 log = pathlib.Path(sys.argv[1]).read_text()
