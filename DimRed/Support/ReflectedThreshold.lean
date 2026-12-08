@@ -162,6 +162,7 @@ theorem symmetry_lemma (d N : ℕ) (s₀ : Site d → ℤ)
 
 end DimRed.Corrected
 
+
 namespace ReflectedThresholdAcceptance
 open LatticeProb DimRed DimRed.Corrected
 
@@ -287,6 +288,8 @@ example (d : ℕ) (c : ℤ) (t k : ℕ) (hk : k ≤ d) :
     (symmetry_lemma d 4 (fun _ => c) hsym).2 t (radialSite d j)
   change nbrSum (odo d 4 (fun _ => c) t) (radial d k) = _
   rw [nbrSum_radial d c t k hk, hid (k - 1), hid (k + 1), hid k]
+
+
 
 example : odo 1 4 (fun _ => -1) 1 (fun _ => 1) = 0 := by
   have h := (symmetry_lemma 1 4 (fun _ => -1) (fun _ _ _ _ => rfl)).2 1

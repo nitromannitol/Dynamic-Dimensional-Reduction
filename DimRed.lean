@@ -84,4 +84,3 @@ public import DimRed.Frozen.Definitions.TerminalPile
 public import DimRed.Frozen.Definitions.Maximum
 
 @[expose] public section
-

@@ -12,6 +12,7 @@ namespace DimRed
 
 open LatticeProb
 
+
 theorem tCrit_le_one {d : ℕ} (hd : d ≤ 1) : tCrit d ≤ 1 := by
   have : d - 1 = 0 := by omega
   simp [tCrit, ceilSqrt, this]
@@ -56,6 +57,7 @@ theorem blockEdge_antitone (d t : ℕ) : blockEdge d (t + 1) ≤ blockEdge d t :
       · omega
       · have := ih (n + 1) (by omega)
         omega
+
 
 theorem tCrit_pos (d : ℕ) : 1 ≤ tCrit d := by
   rw [tCrit, ceilSqrt]
@@ -112,6 +114,7 @@ theorem blockEdge_of_gt (d m : ℕ) (hm : tCrit d < m) :
             = ((n + 1 : ℕ) : ℤ) - ((tCrit d : ℕ) : ℤ) + 1 := by push_cast; ring
         rw [hcast]
         ring
+
 
 theorem tCrit_eq (d : ℕ) (hd : 2 ≤ d) : tCrit d = (d - 2).sqrt + 2 := by
   rw [tCrit, ceilSqrt]

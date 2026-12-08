@@ -16,6 +16,7 @@ namespace DimRed
 
 open LatticeProb
 
+
 theorem difference_interior_step (d M : ℕ) (hd : 1 ≤ d) (c : ℤ)
     (hc0 : 0 ≤ c) (hc1 : c ≤ 2 * (2 * (d : ℤ)) - 1)
     (w : Site d) (g : Site d → ℤ) (hg : SuperharmonicIn d M g)

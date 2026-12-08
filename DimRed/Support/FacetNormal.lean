@@ -23,6 +23,7 @@ namespace DimRed
 
 open LatticeProb
 
+
 /-- A facet point with a sorted head is antitone. -/
 theorem facetPoint_antitone (i j : ℕ) (z : Fin i → ℤ) (hanti : Antitone z)
     (hz : ∀ a, 2 ≤ z a) :

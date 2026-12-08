@@ -192,6 +192,8 @@ theorem nbrSum_sub_le_of_terms {d : ℕ} (u u' : Site d → ℤ) (x w : Site d) 
   rw [hsplit] at hstep
   linarith [hstep, hright]
 
+
+
 /-- The one-dimensional neighbour inequality `v_t(y+1) + v_t(y-1) ≤ 2v_{t+1}(y) - 1`, the analogue for the one-dimensional odometer of `NU_M ≤ KU_M - 1` in fact (c) of the proof of `lem:strict-head-facet` in `dimred-corrected-arxiv.tex`. -/
 theorem oneDim_nbr_le (M t : ℕ) (y : Site 1) (hy : inCube 1 (2 * M) y) :
     odoUnif 1 (2 * M) t (y + unit 0) + odoUnif 1 (2 * M) t (y - unit 0)
