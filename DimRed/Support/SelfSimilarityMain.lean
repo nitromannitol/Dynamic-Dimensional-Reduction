@@ -7,7 +7,11 @@ for even side lengths.  The odd reflection is the boundary adjustment
 described in the subsection labelled `subsec:notation` in `dimred-corrected-arxiv.tex`, and in the subsection labelled `subsec:symmetry` of
 `dimred-corrected-arxiv.tex`.
 -/
-import DimRed.Support.AxisStep
+module
+
+public import DimRed.Support.AxisStep
+
+@[expose] public section
 
 namespace DimRed
 

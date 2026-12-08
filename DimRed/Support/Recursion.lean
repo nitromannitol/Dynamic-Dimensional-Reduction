@@ -4,7 +4,11 @@ invariant `0 ≤ s_t ≤ 2(2d) - 1` that the paper's blanket hypothesis
 `s_0 ≤ 2(2d) - 1` propagates in time, and the elementary consequences of the
 recursion used everywhere below.
 -/
-import DimRed.Support.Basic
+module
+
+public import DimRed.Support.Basic
+
+@[expose] public section
 
 namespace DimRed
 

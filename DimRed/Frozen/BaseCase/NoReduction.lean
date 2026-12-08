@@ -13,7 +13,11 @@ In dimension `d` the initial sandpile is `2d + (d_0 - 1)` chips at every site,
 so it is `2 d_0 + (d_0-1)` in dimension `d_0` and `2(d_0-1) + (d_0-1)` in
 dimension `d_0 - 1`.
 -/
-import DimRed.Support.CubeTwoTerminal
+module
+
+public import DimRed.Support.CubeTwoTerminal
+
+@[expose] public section
 
 open LatticeProb DimRed
 

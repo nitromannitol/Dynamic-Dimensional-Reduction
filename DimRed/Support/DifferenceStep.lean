@@ -5,13 +5,16 @@ the domain and the recursion of Lemma 2.1 applies at both, and the boundary
 step, where the first branch of `eq:boundaries_ref` bounds the neighbour sums
 directly.  Both are floor-division computations on `ℤ`.
 -/
-import DimRed.Support.NonnegativeUpdate
-import DimRed.Support.Difference
+module
+
+public import DimRed.Support.NonnegativeUpdate
+public import DimRed.Support.Difference
+
+@[expose] public section
 
 namespace DimRed
 
 open LatticeProb
-
 
 theorem difference_interior_step (d M : ℕ) (hd : 1 ≤ d) (c : ℤ)
     (hc0 : 0 ≤ c) (hc1 : c ≤ 2 * (2 * (d : ℤ)) - 1)

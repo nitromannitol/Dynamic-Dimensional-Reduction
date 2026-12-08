@@ -3,7 +3,11 @@ The hypercube of side `2`, the setting `M = 1` of `dimred-corrected-arxiv.tex`, 
 site is a corner with `d` neighbours inside the cube, so a constant odometer has
 Laplacian `-d` times its value, and the whole process is one scalar recursion.
 -/
-import DimRed.Support.Symmetry
+module
+
+public import DimRed.Support.Symmetry
+
+@[expose] public section
 
 namespace DimRed
 

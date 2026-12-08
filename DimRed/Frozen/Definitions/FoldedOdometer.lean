@@ -14,7 +14,11 @@ recursion; context `subsec:symmetry`):
 This unit records the symmetrized odometer `foldedOdo` by its zero initial
 value and its threshold recursion on the folded neighbour sum.
 -/
-import DimRed.Support.ReflectedThreshold
+module
+
+public import DimRed.Support.ReflectedThreshold
+
+@[expose] public section
 
 open LatticeProb DimRed
 

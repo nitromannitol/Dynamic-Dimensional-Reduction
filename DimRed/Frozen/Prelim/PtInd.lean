@@ -14,7 +14,11 @@ on `ℤ` is floor division for a positive divisor, so `/ (2 * d)` is the paper's
 `⌊·/2d⌋`, and the `max 0` of the statement is the outer `max {0, ·}` of the
 corrected display.
 -/
-import DimRed.Support.SignedUpdateZero
+module
+
+public import DimRed.Support.SignedUpdateZero
+
+@[expose] public section
 
 open LatticeProb DimRed
 

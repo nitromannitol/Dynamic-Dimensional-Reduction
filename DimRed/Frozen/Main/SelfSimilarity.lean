@@ -18,7 +18,11 @@ Theorem 1.1(ii) of the corrected edition.
 there. Vector inequalities and the subtraction of a scalar from a vector are
 coordinatewise (`dimred-corrected-arxiv.tex`, label `subsec:notation`).
 -/
-import DimRed.Support.RegProved
+module
+
+public import DimRed.Support.RegProved
+
+@[expose] public section
 
 open LatticeProb DimRed
 

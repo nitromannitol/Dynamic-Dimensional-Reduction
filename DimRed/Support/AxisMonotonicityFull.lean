@@ -1,4 +1,8 @@
-import DimRed.Support.AxisStep
+module
+
+public import DimRed.Support.AxisStep
+
+@[expose] public section
 
 /-!
 # Axis monotonicity for arbitrary constant integer heights
@@ -78,7 +82,6 @@ theorem odo_axis_refl (d M : ℕ) (c : ℤ) :
     · rw [odo_eq_zero_outside d (2 * M) (fun _ => c) (n + 1) _
         (not_inCube_add_unit d M u i hui hb),
         odo_eq_zero_outside d (2 * M) (fun _ => c) (n + 1) _ hb]
-
 
 /-- Axis monotonicity across a rotation mirror: a step away from the mirror
 `u_i = u_j` does not increase the odometer. -/
@@ -161,7 +164,6 @@ theorem odo_axis_rot (d M : ℕ) (c : ℤ) :
         rw [odo_eq_zero_outside d (2 * M) (fun _ => c) (n + 1) _ ha,
           odo_eq_zero_outside d (2 * M) (fun _ => c) (n + 1) _ hb]
 
-
 /-- Elementary axis monotonicity on the sorted fundamental domain, for every
 constant integer initial height. The two moves are `eᵢ` and `eᵢ - eⱼ`, `i < j`. -/
 theorem axis_monotonicity (d M : ℕ) (hd : 1 ≤ d) (c : ℤ)
@@ -192,7 +194,6 @@ Applications of `axis_monotonicity` at a negative height, the critical height `2
 above `4d - 1`, for both axis families. -/
 
 open LatticeProb DimRed
-
 
 -- Signed, critical, and high-height applications of the exact requested type.
 example :

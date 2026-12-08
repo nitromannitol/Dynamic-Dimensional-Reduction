@@ -16,7 +16,11 @@ v_t(2) + 1$, then $\Delta v_t(1) = -1$ and so $v_{t+1}(1) = v_{t}(1)$"),
 = v_t^{(d)}(x_i, 1_{d-i})` off it. `(x_i, c, 1_j)` is `facetPoint`, and the
 dimension is `d = i + 1 + j`.
 -/
-import DimRed.Support.RegProved
+module
+
+public import DimRed.Support.RegProved
+
+@[expose] public section
 
 open LatticeProb DimRed
 

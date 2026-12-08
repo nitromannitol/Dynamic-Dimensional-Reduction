@@ -4,7 +4,11 @@ The symmetries of the hypercube and the invariance of the odometer under them:
 neighbour sum and the Laplacian commute with `σ`, and Lemma 2.3 follows by
 induction on the time.
 -/
-import DimRed.Support.Recursion
+module
+
+public import DimRed.Support.Recursion
+
+@[expose] public section
 
 namespace DimRed
 

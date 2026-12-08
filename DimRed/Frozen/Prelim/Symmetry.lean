@@ -18,7 +18,11 @@ Lean statement carries as its second conjunct (`foldedOdo`,
 `dimred-corrected-arxiv.tex`, label `subsec:symmetry`); the development works with `v_t` on
 `S_M^{(d)}` throughout (`dimred-corrected-arxiv.tex`, label `subsec:symmetry`).
 -/
-import DimRed.Support.ReflectedThreshold
+module
+
+public import DimRed.Support.ReflectedThreshold
+
+@[expose] public section
 
 open LatticeProb DimRed
 

@@ -14,7 +14,11 @@ This unit records the terminal pile `s_∞` as its literal defining equation,
 `2d` plus the Laplacian of the final odometer, which is the telescoped form of
 the recursion at lines 95-96 with `s_0 ≡ 2d` and `v_0 = 0`.
 -/
-import DimRed.Support.SourceCarriers
+module
+
+public import DimRed.Support.SourceCarriers
+
+@[expose] public section
 
 open LatticeProb DimRed
 

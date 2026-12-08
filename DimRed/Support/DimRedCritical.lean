@@ -7,9 +7,13 @@ time of the smaller cube: at or after it, strong topple control freezes both odo
 reduction carries forward; below it, self-similarity forces the two innermost layers of the
 last coordinate to agree, which contradicts the gap.
 -/
-import DimRed.Support.DimRedStep
-import DimRed.Support.SnocSimplex
-import DimRed.Support.ToppleTime
+module
+
+public import DimRed.Support.DimRedStep
+public import DimRed.Support.SnocSimplex
+public import DimRed.Support.ToppleTime
+
+@[expose] public section
 
 namespace DimRed
 

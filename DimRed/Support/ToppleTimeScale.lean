@@ -1,6 +1,10 @@
-import DimRed.Support.OneDimConsistAll
-import DimRed.Support.StrongDerivStep
-import DimRed.Frozen.Prelim.AxisMonotonicity
+module
+
+public import DimRed.Support.OneDimConsistAll
+public import DimRed.Support.StrongDerivStep
+public import DimRed.Frozen.Prelim.AxisMonotonicity
+
+@[expose] public section
 
 open LatticeProb DimRed
 
@@ -21,7 +25,6 @@ theorem toppleTime_le_of_lt_of_le {j K M t t' : ℕ}
     le_trans ht (hmono (a := j) (b := K - 1) le_rfl hjK1 hK1M)
   exact le_of_lt (lt_of_lt_of_le h1 h2)
 
-
 /-- The `hfacet` regime of `odo_one_consist_all`: the hypothesis
 `(s+1 : ℕ∞) < toppleTime 1 (K-1)` puts `s` below the topple time of scale `K`. -/
 theorem toppleTime_lt_of_succ_lt {K M s : ℕ} (hKM : K < M) (hK2 : 2 ≤ K)
@@ -37,7 +40,6 @@ theorem toppleTime_lt_of_succ_lt {K M s : ℕ} (hKM : K < M) (hK2 : 2 ≤ K)
     rw [Nat.cast_lt]
     omega
   exact lt_of_lt_of_le h2 h1
-
 
 /-- The topple time of the scale-one cube is one. -/
 theorem toppleTime_one_one : toppleTime 1 1 = 1 := by
@@ -73,8 +75,6 @@ theorem cornerPoint_apply_zero (d M : ℕ) (hd : 1 ≤ d) :
   rw [cornerPoint_apply]
   simp
 
-
-
 /-- The corner of the side-`b` cube exceeds `b - a` in its first coordinate, for
 `a < b`. -/
 theorem cornerPoint_gt_sub (d a b : ℕ) (hd : 1 ≤ d) (ha : 1 ≤ a) (hab : a < b) :
@@ -82,9 +82,6 @@ theorem cornerPoint_gt_sub (d a b : ℕ) (hd : 1 ≤ d) (ha : 1 ≤ a) (hab : a 
   rw [cornerPoint_apply_zero d b hd]
   have hab' : (a : ℤ) < (b : ℤ) := by exact_mod_cast hab
   linarith
-
-
-
 
 /-- The neighbour sum of the smaller cube's odometer, extended by zero off the
 smaller cube, is at most the neighbour sum of the smaller odometer itself. -/
@@ -110,8 +107,6 @@ theorem nbrSum_extend_le (d m t : ℕ) (y : Site d) :
       simpa [odoUnif] using hnn
   linarith
 
-
-
 /-- The neighbour sum of the smaller cube's odometer, extended by zero off the
 smaller cube, is nonnegative. -/
 theorem nbrSum_extend_nonneg (d m t : ℕ) (y : Site d) :
@@ -133,9 +128,6 @@ theorem nbrSum_extend_nonneg (d m t : ℕ) (y : Site d) :
     · simp only [hh, ite_false, le_refl]
   linarith
 
-
-
-
 /-- Shifting a point down by one commutes with adding a unit vector. -/
 theorem sub_one_add_unit (d : ℕ) (y : Site d) (i : Fin d) :
     (fun k : Fin d => (y + unit i) k - 1) = (fun k : Fin d => y k - 1) + unit i := by
@@ -145,8 +137,6 @@ theorem sub_one_add_unit (d : ℕ) (y : Site d) (i : Fin d) :
   · subst hk
     simp
   · simp [hk]
-
-
 
 /-- Shifting a point down by one commutes with subtracting a unit vector. -/
 theorem sub_one_sub_unit (d : ℕ) (y : Site d) (i : Fin d) :
@@ -158,9 +148,6 @@ theorem sub_one_sub_unit (d : ℕ) (y : Site d) (i : Fin d) :
     simp
   · simp [hk]
 
-
-
-
 /-- Folding commutes with shifting down by one, for points with all coordinates
 above one. -/
 theorem foldPoint_sub_one (d m : ℕ) (z : Site d) (hz : ∀ k : Fin d, 1 < z k) :
@@ -171,9 +158,6 @@ theorem foldPoint_sub_one (d m : ℕ) (z : Site d) (hz : ∀ k : Fin d, 1 < z k)
   rw [ite_eq_left hz1]
   have hz1' : 1 ≤ z k - 1 := by have := hz k; omega
   rw [ite_eq_left hz1']
-
-
-
 
 /-- Sorting commutes with shifting down by one, for points with all coordinates
 above one. -/
@@ -221,9 +205,6 @@ theorem toSimplexPoint_sub_one (d m : ℕ) (z : Site d) (hz : ∀ k : Fin d, 1 <
       (Tuple.sort (fun i : Fin d => -(foldPoint d (2 * m) z i)) j) - 1
   exact hsort
 
-
-
-
 /-- Adding a unit vector to a point of the sorted domain with all coordinates
 above two keeps it in the cube of side `2m`. -/
 theorem inCube_add_unit_of_gt_two (d m : ℕ) (y : Site d) (i : Fin d)
@@ -243,8 +224,6 @@ theorem inCube_add_unit_of_gt_two (d m : ℕ) (y : Site d) (i : Fin d)
   · simp only [Pi.single_eq_of_ne hk]
     constructor <;> omega
 
-
-
 /-- Adding a unit vector to a point with all coordinates above two keeps every
 coordinate above one. -/
 theorem gt_one_add_unit_of_gt_two (d : ℕ) (y : Site d) (i : Fin d)
@@ -259,9 +238,6 @@ theorem gt_one_add_unit_of_gt_two (d : ℕ) (y : Site d) (i : Fin d)
     omega
   · simp only [Pi.single_eq_of_ne hk]
     omega
-
-
-
 
 /-- The sorted representative of a point with all coordinates above two also has
 all coordinates above two. -/
@@ -283,9 +259,6 @@ theorem gt_one_toSimplexPoint_of_gt_one (d m : ℕ) (z : Site d)
   have := hz i
   omega
 
-
-
-
 /-- Shifting a point of the sorted domain with all coordinates above one down by
 one keeps it in the cube of side `2(m-1)`. -/
 theorem inCube_sub_one_of_gt_one (d m : ℕ) (y : Site d) (hm : 2 ≤ m)
@@ -304,8 +277,6 @@ theorem inCube_sub_one_of_gt_one (d m : ℕ) (y : Site d) (hm : 2 ≤ m)
   show (1 : ℤ) - ((m : ℤ) - 1) ≤ y k - 1 ∧ y k - 1 ≤ (m : ℤ) - 1
   constructor <;> omega
 
-
-
 /-- A point of the sorted domain with all coordinates above one lies in the cube
 of side `2m`. -/
 theorem inCube_of_inSimplex_gt_one (d m : ℕ) (y : Site d) (hm : 2 ≤ m)
@@ -318,9 +289,6 @@ theorem inCube_of_inSimplex_gt_one (d m : ℕ) (y : Site d) (hm : 2 ≤ m)
   have h3k : (1 : ℤ) < y k := h3 k
   constructor <;> omega
 
-
-
-
 /-- The head of a point of the sorted domain lies in the cube of side `2M`. -/
 theorem inCube_castSucc (d M : ℕ) (hd : 1 ≤ d) (hM : 1 ≤ M) (x : Site d)
     (hx : inSimplex d M x) :
@@ -331,17 +299,12 @@ theorem inCube_castSucc (d M : ℕ) (hd : 1 ≤ d) (hM : 1 ≤ M) (x : Site d)
   have hM1 : (1 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
   constructor <;> linarith [h.1, h.2]
 
-
-
 /-- The head of a point of the sorted domain has all coordinates at least one. -/
 theorem one_le_castSucc (d M : ℕ) (hd : 1 ≤ d) (x : Site d)
     (hx : inSimplex d M x) :
     ∀ k : Fin (d - 1), (1 : ℤ) ≤ x (Fin.cast (by omega : d - 1 + 1 = d) k.castSucc) := by
   intro k
   exact (hx.1 (Fin.cast (by omega : d - 1 + 1 = d) k.castSucc)).1
-
-
-
 
 /-- The terminal odometer is invariant under the dimensional reduction at every
 time, lifted to the `iSup`. -/
@@ -357,9 +320,6 @@ theorem odoInfUnif_snoc_eq (e M : ℕ) (y : Site e)
   simp only [odoInfUnif, odoInf]
   exact congrArg (fun f : ℕ → ℤ => ⨆ t : ℕ, ((f t).toNat : ℕ∞)) (funext hall)
 
-
-
-
 /-- `Fin.snoc` is `Fin.lastCases` up to the dimension cast. -/
 theorem snoc_eq_lastCases {n : ℕ} (x : Fin n → ℤ) (c : ℤ) :
     (Fin.snoc x c : Fin (n + 1) → ℤ)
@@ -369,16 +329,10 @@ theorem snoc_eq_lastCases {n : ℕ} (x : Fin n → ℤ) (c : ℤ) :
   · rw [Fin.snoc_last, Fin.lastCases_last]
   · rw [Fin.snoc_castSucc, Fin.lastCases_castSucc]
 
-
-
-
 /-- The `Fin.lastCases` form of a point equals its `Fin.snoc` form. -/
 theorem lastCases_eq_snoc {n : ℕ} (x : Fin n → ℤ) (c : ℤ) :
     (fun k : Fin (n + 1) => Fin.lastCases c x k) = (Fin.snoc x c : Fin (n + 1) → ℤ) := by
   exact (snoc_eq_lastCases x c).symm
-
-
-
 
 /-- The terminal odometer at a `Fin.lastCases` point equals the one at its
 `Fin.snoc` form. -/
@@ -387,30 +341,19 @@ theorem odoInfUnif_lastCases_eq_snoc (n M : ℕ) (x : Fin n → ℤ) (c : ℤ) :
       = odoInfUnif (n + 1) (2 * M) (Fin.snoc x c) := by
   rw [lastCases_eq_snoc]
 
-
-
-
 /-- The `Fin.lastCases` at the last index is the value. -/
 theorem lastCases_at_last {n : ℕ} (c : ℤ) (x : Fin n → ℤ) :
     (fun k : Fin (n + 1) => Fin.lastCases c x k) (Fin.last n) = c := by
   simp only [Fin.lastCases_last]
-
-
 
 /-- The `Fin.lastCases` at a head index is the head value. -/
 theorem lastCases_at_castSucc {n : ℕ} (c : ℤ) (x : Fin n → ℤ) (a : Fin n) :
     (fun k : Fin (n + 1) => Fin.lastCases c x k) a.castSucc = x a := by
   simp only [Fin.lastCases_castSucc]
 
-
-
-
 /-- The `Fin 1` points are all equal. -/
 theorem fin_one_subsingleton (a b : Fin 1) : a = b := by
   exact Subsingleton.elim a b
-
-
-
 
 /-- The terminal odometer at a `Fin 1` point is independent of the point. -/
 theorem odoInfUnif_fin_one_eq (M : ℕ) (a b : Fin 1) :
@@ -418,8 +361,6 @@ theorem odoInfUnif_fin_one_eq (M : ℕ) (a b : Fin 1) :
   congr 1
   funext k
   rw [fin_one_subsingleton a b]
-
-
 
 /-- The topple time is monotone in the side length at a fixed dimension `d ≥ 1`:
 `τ_d a ≤ τ_d b` for `a ≤ b`.  Immediate from `τ_j = j² - j + 1`. -/

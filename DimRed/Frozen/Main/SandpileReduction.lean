@@ -14,8 +14,12 @@ The dimension is written `d + 1` in place of `d`. `s_∞ = 2d + Δ v_∞` is
 `Corrected.terminalPile` (the same expression as `sandpInfUnif`), an integer,
 with `v_∞` read through `ℕ∞`.
 -/
-import DimRed.Support.RegProved
-import DimRed.Support.SourceCarriers
+module
+
+public import DimRed.Support.RegProved
+public import DimRed.Support.SourceCarriers
+
+@[expose] public section
 
 open LatticeProb DimRed
 

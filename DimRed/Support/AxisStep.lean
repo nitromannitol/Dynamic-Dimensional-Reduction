@@ -14,9 +14,13 @@ the recursion of the statement labelled `pt_ind_lemma` in `dimred-corrected-arxi
 term.  A term where the step would leave the mirror on the wrong side is the
 site's own mirror image, and the two terms are equal.
 -/
-import DimRed.Support.Fundamental
-import DimRed.Support.Stabilize
-import DimRed.Support.NonnegativeUpdate
+module
+
+public import DimRed.Support.Fundamental
+public import DimRed.Support.Stabilize
+public import DimRed.Support.NonnegativeUpdate
+
+@[expose] public section
 
 namespace DimRed
 

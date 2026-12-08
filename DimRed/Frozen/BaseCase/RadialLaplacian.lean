@@ -14,7 +14,11 @@ needed here: the coefficient of the first is `d - x`, which vanishes at `x =
 d`, and the coefficient of the second is `x`, which vanishes at `x = 0`. The
 initial sandpile is constant, hence symmetric, which is all the proof uses.
 -/
-import DimRed.Support.Radial
+module
+
+public import DimRed.Support.Radial
+
+@[expose] public section
 
 open LatticeProb DimRed
 

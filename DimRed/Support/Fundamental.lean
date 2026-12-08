@@ -5,7 +5,11 @@ coordinate into `[1, M]` and then sorting the coordinates in decreasing order.
 With `simplex_max` and its two bounds this turns a statement about the maximum
 over the fundamental domain into a statement about every site.
 -/
-import DimRed.Support.Symmetry
+module
+
+public import DimRed.Support.Symmetry
+
+@[expose] public section
 
 namespace DimRed
 

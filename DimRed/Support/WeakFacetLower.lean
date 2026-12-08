@@ -8,9 +8,13 @@ conclusion.  The paper's route, at the subsection labelled `subsec:dim_reduction
 dimension `i+1+j` with the odometer in dimension `i+1` by dimensional reduction and applies
 the clause there, where the facet is a single point.
 -/
-import DimRed.Support.FacetLap
-import DimRed.Support.FacetNbr
-import DimRed.Support.OneDimWeak
+module
+
+public import DimRed.Support.FacetLap
+public import DimRed.Support.FacetNbr
+public import DimRed.Support.OneDimWeak
+
+@[expose] public section
 
 namespace DimRed
 

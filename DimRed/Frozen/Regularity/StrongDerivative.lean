@@ -14,7 +14,11 @@ states the same bound, at every time, as the first conclusion of
 `lem:strict-head-facet` (`dimred-corrected-arxiv.tex`, label `lem:strict-head-facet`, with `x_k =
 1`).
 -/
-import DimRed.Support.RegProved
+module
+
+public import DimRed.Support.RegProved
+
+@[expose] public section
 
 open LatticeProb DimRed
 

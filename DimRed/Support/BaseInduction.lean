@@ -5,8 +5,12 @@ the frozen value immediately beyond it (`beyond_block_eq`), and the
 front-shifted ripple relation (`ripple_shift`) that together prove
 `DimRed.Frozen.base_case`.
 -/
-import DimRed.Support.BaseCase
-import DimRed.Support.BaseStep
+module
+
+public import DimRed.Support.BaseCase
+public import DimRed.Support.BaseStep
+
+@[expose] public section
 
 namespace DimRed
 

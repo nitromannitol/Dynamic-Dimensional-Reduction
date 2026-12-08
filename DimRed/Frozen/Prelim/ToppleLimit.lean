@@ -14,7 +14,11 @@ maximum over a fundamental domain says nothing about the rest of the cube. The
 bound `s_0 ≤ 2(2d) - 1` of `dimred-corrected-arxiv.tex`, label `subsec:babai_gorodezky` is not a
 hypothesis of this statement.
 -/
-import DimRed.Support.ToppleContractionFull
+module
+
+public import DimRed.Support.ToppleContractionFull
+
+@[expose] public section
 
 open LatticeProb DimRed
 

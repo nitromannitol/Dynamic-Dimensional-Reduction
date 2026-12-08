@@ -1,6 +1,10 @@
-import DimRed.Support.NonnegativeUpdate
-import DimRed.Support.StrongDerivPure
-import DimRed.Support.FacetNormal
+module
+
+public import DimRed.Support.NonnegativeUpdate
+public import DimRed.Support.StrongDerivPure
+public import DimRed.Support.FacetNormal
+
+@[expose] public section
 
 /-!
 # Raw forms of weak and strong facet compatibility
@@ -100,7 +104,6 @@ theorem odo_time_diff_one (d M T : ℕ) (hd : 1 ≤ d) (hM : 1 ≤ M)
     rw [hstay]
     linarith
 
-
 /-- The time-shifted first difference, the assertion `A_t` in the proof of Lemma `lem:strict-head-facet` in `dimred-corrected-arxiv.tex`. -/
 theorem odo_time_diff (d M T : ℕ) (hd : 1 ≤ d) (hM : 1 ≤ M)
     (hW : ∀ s, 1 ≤ s → s < T → RegWeak d M s) :
@@ -143,10 +146,6 @@ theorem odo_time_diff (d M T : ℕ) (hd : 1 ≤ d) (hM : 1 ≤ M)
           omega
         exact odo_time_diff_mid d M T hd hM hW n hs ih' k x hx hk2 hkM
           (odo_time_diff_mid_nbr d M T hd hM hW n hs ih' k x hx hk2 hkM)
-
-
-
-
 
 /-- The facet lag bound, the assertion `L_t` in the proof of Lemma `lem:strict-head-facet` in `dimred-corrected-arxiv.tex`. -/
 theorem odo_facet_lag (d M T : ℕ) (hd : 1 ≤ d) (hM : 1 ≤ M)

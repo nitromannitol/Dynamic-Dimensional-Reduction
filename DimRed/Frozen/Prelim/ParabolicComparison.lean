@@ -16,7 +16,11 @@ of functions is the pointwise minimum: `v` satisfies the constraint, and `v ≤
 u` for every `u` that does. The time index is written `t + 1` so that `t ≥ 1`
 needs no truncated subtraction.
 -/
-import DimRed.Support.SignedParabolic
+module
+
+public import DimRed.Support.SignedParabolic
+
+@[expose] public section
 
 open LatticeProb DimRed
 

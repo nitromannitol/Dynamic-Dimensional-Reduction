@@ -10,7 +10,11 @@ This unit records the maximum over the fundamental domain in that statement as
 the supremum over the nonempty simplex, `Corrected.maximum`, which takes the
 nonemptiness proof as an argument.
 -/
-import DimRed.Support.SourceCarriers
+module
+
+public import DimRed.Support.SourceCarriers
+
+@[expose] public section
 
 open LatticeProb DimRed
 

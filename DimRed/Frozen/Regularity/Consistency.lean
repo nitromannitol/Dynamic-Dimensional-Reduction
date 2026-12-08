@@ -16,7 +16,11 @@ to `S_M^{(d)}` (`dimred-corrected-arxiv.tex`, label `subsec:symmetry`). `τ_j` i
 it is valued in `ℕ∞`, so `t ≤ τ_j` is an inequality there. Vector inequalities
 are coordinatewise (`dimred-corrected-arxiv.tex`, label `subsec:notation`).
 -/
-import DimRed.Support.RegProved
+module
+
+public import DimRed.Support.RegProved
+
+@[expose] public section
 
 open LatticeProb DimRed
 

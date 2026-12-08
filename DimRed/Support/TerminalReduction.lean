@@ -5,9 +5,13 @@ pass the finite-time dimensional-reduction identity to the limit; the final
 reflection identity is kept as an explicit hypothesis, as in
 `dimred-corrected-arxiv.tex`, labels `eq:reflecting_boundaries` and `subsec:main_result`.
 -/
-import DimRed.Frozen.Prelim.ParabolicComparison
-import DimRed.Support.AxisStep
-import DimRed.Support.Stabilize
+module
+
+public import DimRed.Frozen.Prelim.ParabolicComparison
+public import DimRed.Support.AxisStep
+public import DimRed.Support.Stabilize
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

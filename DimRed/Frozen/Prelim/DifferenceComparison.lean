@@ -24,7 +24,11 @@ constant (`dimred-corrected-arxiv.tex`, label `subsec:derivative_comparison`), c
 `c`; the statement takes every integer `c`, so the bound of Section 2 is not
 assumed here.
 -/
-import DimRed.Support.DifferenceComparisonFull
+module
+
+public import DimRed.Support.DifferenceComparisonFull
+
+@[expose] public section
 
 open LatticeProb DimRed
 

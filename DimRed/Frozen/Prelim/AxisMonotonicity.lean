@@ -25,7 +25,11 @@ standing hypothesis of the subsection is that the initial sandpile is constant
 1` is carried too, although the proof does not need it: at `t = 0` both sides
 are zero.
 -/
-import DimRed.Support.AxisMonotonicityFull
+module
+
+public import DimRed.Support.AxisMonotonicityFull
+
+@[expose] public section
 
 open LatticeProb DimRed
 

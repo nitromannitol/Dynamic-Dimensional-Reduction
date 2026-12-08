@@ -15,7 +15,11 @@ The strong facet compatibility clause of Proposition 4.1 of the corrected editio
 `(x_i, c, 1_j)` is `facetPoint`, as in the weak clause, and the dimension is
 `d = i + 1 + j`.
 -/
-import DimRed.Support.RegProved
+module
+
+public import DimRed.Support.RegProved
+
+@[expose] public section
 
 open LatticeProb DimRed
 

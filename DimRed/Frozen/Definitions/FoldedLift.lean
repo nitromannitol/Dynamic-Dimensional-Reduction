@@ -17,7 +17,11 @@ Lifted-value definition of the corrected edition.
 This unit records the lifted value of a function on the fundamental domain as
 its value at the orbit representative inside the cube and zero outside it.
 -/
-import DimRed.Support.ReflectedThreshold
+module
+
+public import DimRed.Support.ReflectedThreshold
+
+@[expose] public section
 
 open LatticeProb DimRed
 

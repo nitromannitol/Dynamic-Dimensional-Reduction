@@ -8,9 +8,13 @@ exceeds it, so nothing weaker than the exact one-dimensional value would do.
 The descent uses dimensional reduction in every lower dimension, which is an earlier instance
 of the induction of Sections 4 and 5, carried here as `hdimred`.
 -/
-import DimRed.Support.ToppleTime
-import DimRed.Support.OneDimTerminal
-import DimRed.Support.EarlyTimes
+module
+
+public import DimRed.Support.ToppleTime
+public import DimRed.Support.OneDimTerminal
+public import DimRed.Support.EarlyTimes
+
+@[expose] public section
 
 namespace DimRed
 

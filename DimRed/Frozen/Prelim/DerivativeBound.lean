@@ -12,7 +12,11 @@ Corollary 2.2 of the corrected edition.
 there. The standing hypothesis of the subsection is that the initial sandpile
 is constant (`dimred-corrected-arxiv.tex`, label `subsec:derivative_comparison`), carried here as `c`.
 -/
-import DimRed.Support.DerivativeBoundFull
+module
+
+public import DimRed.Support.DerivativeBoundFull
+
+@[expose] public section
 
 open LatticeProb DimRed
 

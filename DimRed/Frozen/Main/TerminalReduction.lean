@@ -9,7 +9,11 @@ supremum `odoInf` at the constant initial condition `2d`, valued in `ℕ∞`; th
 it is finite is a theorem of the development. Vector inequalities are
 coordinatewise (`dimred-corrected-arxiv.tex`, label `subsec:notation`).
 -/
-import DimRed.Support.RegProved
+module
+
+public import DimRed.Support.RegProved
+
+@[expose] public section
 
 open LatticeProb DimRed
 

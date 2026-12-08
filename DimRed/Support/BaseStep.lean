@@ -3,7 +3,11 @@ The first step of the base case of the statement labelled `prop:base_case` in `d
 radial site of `S_2^{(d)}` topples, because the initial sandpile
 `s_0 = 2d + (d-1)` is at least `2d` and the odometer starts at zero.
 -/
-import DimRed.Support.Radial
+module
+
+public import DimRed.Support.Radial
+
+@[expose] public section
 
 namespace DimRed
 

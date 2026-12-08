@@ -23,8 +23,12 @@ x` of the statement, with its time `t` written `t + 1`, is `s + 1 ≤ t` and `t
 - s ≤ x`, and the odometer at `radial d x` at time `t + 1` equals the odometer
 at `radial d (x - (t - s))` at time `s + 1`.
 -/
-import DimRed.Support.Recursion
-import DimRed.Support.BaseInduction
+module
+
+public import DimRed.Support.Recursion
+public import DimRed.Support.BaseInduction
+
+@[expose] public section
 
 open LatticeProb DimRed
 

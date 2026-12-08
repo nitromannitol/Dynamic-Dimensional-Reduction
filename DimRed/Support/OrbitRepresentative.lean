@@ -1,4 +1,8 @@
-import DimRed.Support.SandpileFromOdo
+module
+
+public import DimRed.Support.SandpileFromOdo
+
+@[expose] public section
 
 /-!
 # The representative of a cube symmetry orbit

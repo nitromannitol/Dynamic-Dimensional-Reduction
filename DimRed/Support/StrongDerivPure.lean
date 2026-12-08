@@ -1,10 +1,14 @@
-import DimRed.Support.NonnegativeUpdate
-import DimRed.Support.RegInduction
-import DimRed.Support.DerivBound
-import DimRed.Support.AxisStep
-import DimRed.Support.FacetNbr
-import DimRed.Support.OneDimTerminal
-import DimRed.Support.CornerBound
+module
+
+public import DimRed.Support.NonnegativeUpdate
+public import DimRed.Support.RegInduction
+public import DimRed.Support.DerivBound
+public import DimRed.Support.AxisStep
+public import DimRed.Support.FacetNbr
+public import DimRed.Support.OneDimTerminal
+public import DimRed.Support.CornerBound
+
+@[expose] public section
 
 /-!
 # The strong derivative clause for a nonempty head
@@ -187,8 +191,6 @@ theorem nbrSum_sub_le_of_terms {d : ℕ} (u u' : Site d → ℤ) (x w : Site d) 
     Finset.sum_add_distrib
   rw [hsplit] at hstep
   linarith [hstep, hright]
-
-
 
 /-- The one-dimensional neighbour inequality `v_t(y+1) + v_t(y-1) ≤ 2v_{t+1}(y) - 1`, the analogue for the one-dimensional odometer of `NU_M ≤ KU_M - 1` in fact (c) of the proof of `lem:strict-head-facet` in `dimred-corrected-arxiv.tex`. -/
 theorem oneDim_nbr_le (M t : ℕ) (y : Site 1) (hy : inCube 1 (2 * M) y) :
