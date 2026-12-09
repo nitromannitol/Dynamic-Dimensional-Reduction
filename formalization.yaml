@@ -38,6 +38,7 @@ sources:
   note: >-
     Comm. Math. Phys. 390 (2022), 933-958. The unmodified arXiv source (v2) is
     paper/dimred-arxiv.tex.
+  license: Apache-2.0
   author_endorsement: participated
 - title: Dynamic dimensional reduction in the Abelian sandpile, corrected edition
   authors:
@@ -48,6 +49,7 @@ sources:
   note: >-
     The text the Lean statements follow, pinned by its SHA-256 in ledger/manifest.yaml. Its
     section "Corrections to the published version" lists every change from arXiv v2.
+  license: Apache-2.0
   author_endorsement: participated
 
 related_formalizations:
