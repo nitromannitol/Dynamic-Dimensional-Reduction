@@ -7,10 +7,10 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "696c095c298f90b1f0a6f735e4d372ebd1f96c20",
+   "rev": "0b1a0e62b55d566151dbef3fe9e99c594930e967",
    "name": "\u00ablattice-probability\u00bb",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "696c095c298f90b1f0a6f735e4d372ebd1f96c20",
+   "inputRev": "0b1a0e62b55d566151dbef3fe9e99c594930e967",
    "inherited": false,
    "configFile": "lakefile.lean"
   },
